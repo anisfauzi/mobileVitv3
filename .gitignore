@@ -1,0 +1,71 @@
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Jupyter / IPython
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Environment Variables
+.env
+.env.local
+*.env
+
+# Model & Bobot
+*.pth
+*.pt
+*.onnx
+*.h5
+*.pkl
+*.bin
+*.xml
+*.mapping
+
+# Dataset (file besar, biasanya tidak di-commit)
+data_mentah/
+dataset_resize_512/
+dataset_kopi/
+data_tebakan/
+
+# Output / Cache
+runs/
+logs/
+*.log
+.cache/
+checkpoints/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Memory (privat untuk Claude Code)
+memory/
+
+# Temporary files
+*.tmp
+*.bak
+*.old

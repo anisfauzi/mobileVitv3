@@ -1,0 +1,36 @@
+buat virtual env dev python 
+
+python -m venv venv
+
+aktifkan venv
+Windows: venv\Scripts\activate
+Mac/Linux: source venv/bin/activate
+
+update pip
+python -m pip install --upgrade pip
+
+## cek hardware
+install lib
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+
+pip install openvino openvino-dev
+
+pip install opencv-python
+
+jika pada bentrok rebutan numpy install bareng
+pip install "numpy<2.0.0" "opencv-python<4.11" openvino
+
+Langkah train model
+1. dari file mentah di resize,
+2. buat data train dan validasi
+3. lakukan training model
+4. test secara cli
+
+
+buat interface dengan streamlit
+pip install streamlit torch torchvision pillow
+
+buat file app.py dan app_kasir.py
+
+bash streamlit run app.py
+
