@@ -10,7 +10,12 @@ st.set_page_config(page_title="AI Kasir", layout="wide")
 
 # --- 1. LOAD MODEL ---
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-class_names = ['kapal_api_150g', 'kapal_api_60g', 'top_avocado_22g', 'top_avocado_renceng']
+
+def get_class_names(file_path='class_names.txt'):
+    with open(file_path, 'r') as f:
+        return [line.strip() for line in f.readlines() if line.strip()]
+
+class_names = get_class_names()
 
 @st.cache_resource
 def load_my_model():
@@ -18,15 +23,18 @@ def load_my_model():
     model = models.mobilenet_v3_large()
     num_ftrs = model.classifier[3].in_features
     model.classifier[3] = nn.Linear(num_ftrs, len(class_names))
-    
+
     # Load bobot (pastikan file .pth ada di folder yang sama)
     try:
         model.load_state_dict(torch.load('model_kopi_v1.pth', map_location=DEVICE))
         model.to(DEVICE)
         model.eval()
         return model
-    except:
+    except FileNotFoundError:
         st.error("File 'model_kopi_v1.pth' tidak ditemukan! Pastikan file ada di folder yang sama.")
+        return None
+    except Exception as e:
+        st.error(f"Gagal load model: {type(e).__name__}: {e}")
         return None
 
 model = load_my_model()
@@ -43,6 +51,9 @@ st.title("☕ AI Smart Cashier")
 st.write(f"Running on: **{DEVICE}**")
 
 col1, col2 = st.columns([2, 1])
+
+label_detected = None
+confidence = 0
 
 with col1:
     st.subheader("📷 Scan Produk")
@@ -75,8 +86,11 @@ with col2:
     if img_file and confidence > 70: # Hanya masuk struk jika yakin > 70%
         # Daftar Harga Sederhana
         daftar_harga = {
+            'golda_dolce_late': 5000,
             'kapal_api_150g': 15500,
             'kapal_api_60g': 6500,
+            'milku_coklat': 6000,
+            'milku_stroberi': 6000,
             'top_avocado_22g': 2500,
             'top_avocado_renceng': 22000
         }
